@@ -41,7 +41,21 @@ writeFileSync(
 '''
 
 
+LIMIT = 1000
+
+
+def check(program):
+    # Gate is 1-1000 UTF-8 characters, not only whitespace. The program
+    # as shipped is 985 characters; refuse blank or over-cap text rather
+    # than writing an entry that scores zero.
+    if not program.strip():
+        raise ValueError("program must not be blank")
+    if len(program) > LIMIT:
+        raise ValueError(f"program is {len(program)} chars, over {LIMIT}")
+
+
 def main():
+    check(PROGRAM)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
